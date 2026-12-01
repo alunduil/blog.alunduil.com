@@ -39,7 +39,7 @@ jobs:
       REPORT_TITLE: Link Checker Report
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # The site is static, so every published page is a file under dist/ and
       # walking it reaches what a crawler would. Building is also the only way
