@@ -12,7 +12,7 @@
       "groupName": "pnpm"
     },
     {
-      "description": "No required check runs these actions: the workflow dry runs skip CD's deploy and Weekly's issue report, and the feed comparison that uploads and downloads artifacts isn't required.",
+      "description": "No required check runs these actions: the workflow dry runs skip some, and the rest run only in the feed comparison, an optional check.",
       "matchPackageNames": [
         "actions/deploy-pages",
         "peter-evans/create-issue-from-file",
