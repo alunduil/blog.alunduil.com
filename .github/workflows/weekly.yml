@@ -113,4 +113,4 @@ jobs:
           title: ${{ env.REPORT_TITLE }}
           content-filepath: ./lychee/out.md
           issue-number: ${{ steps.report.outputs.number }}
-          labels: bug
+          labels: documentation
