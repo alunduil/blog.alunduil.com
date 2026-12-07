@@ -12,13 +12,8 @@
       "groupName": "pnpm"
     },
     {
-      "description": "No required check runs these actions: the workflow dry runs skip some, and the rest run only in the feed comparison, an optional check.",
-      "matchPackageNames": [
-        "actions/deploy-pages",
-        "peter-evans/create-issue-from-file",
-        "actions/upload-artifact",
-        "actions/download-artifact"
-      ],
+      "description": "No required check runs this third-party action: Weekly's dry run skips the issue report.",
+      "matchPackageNames": ["peter-evans/create-issue-from-file"],
       "automerge": false
     }
   ]
