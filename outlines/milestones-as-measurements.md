@@ -2,10 +2,11 @@
 
 **Status.** draft
 
-Logline: TBD — the one moment of change is unconfirmed (see Open). The
-story opens on Scene 1, picking the next issue from a backlog of about a
-thousand by last update. It lands on Scene 5, a method still being
-tuned, with one fully scored month behind it.
+Logline: the moment I saw that closing issues had been standing in for key
+results. Issues track the tactical work toward an outcome, and the key
+result is the output I grade. The story opens on Scene 1, picking the next
+issue from a backlog of about a thousand by last update, and lands on
+Scene 6, a method still being tuned.
 
 **Anchors beyond the beats.**
 
@@ -16,8 +17,9 @@ tuned, with one fully scored month behind it.
   <https://github.com/alunduil/alunduil-chezmoi/pull/915>
 - Google's OKR playbook:
   <https://www.whatmatters.com/resources/google-okr-playbook>
-- Colin Boylan, "The first rule of prioritization: No snacking" (Reader
-  archive, 2026-11-22) — URL to find.
+- The author's words for the turn: "closing tickets is an extremely weak
+  and upside down key result since the tickets should be created to track
+  the tactical work towards the outcome and aid delivery of a key result."
 
 ## 1. Picking by last update — *the opposite*
 
@@ -35,33 +37,28 @@ tuned, with one fully scored month behind it.
 4. The old milestone gate refuses two issues I chose to work *(alunduil-chezmoi#912)*.
 5. I remove the gate the next day *(alunduil-chezmoi#919)*.
 
-## 3. Closed issues, unmet key result — *the turn (TBD)*
+## 3. Every issue closed, key result at 0.0 — *the warning*
 
-1. The CI-speed objective has every issue closed *(2026-11-07 digest, #840 comment)*.
+1. The CI-speed objective has every caching issue closed *(2026-11-07 digest, #840 comment)*.
 2. Its key result scores 0.0: one run in ten still misses the cache.
-3. TBD: the author's account of what this showed them.
+3. The digest files gap issues for the key result *(collection-json.hs#457, network-arbitrary#245, siren-json.hs#290)*.
 
 ## 4. Months as a ranking — *the reshaping*
 
 1. Almost nothing closes in its own month *(7 of 475 in October, #840 comment 2026-11-28)*.
 2. I use the months to rank priority, not as targets *(alunduil-chezmoi#1332)*.
-3. Blocked milestone work hides behind unmilestoned blockers *(33 of 62, alunduil-chezmoi#1332)*.
-4. Blockers move into the milestones they block *(alunduil-chezmoi#1333)*.
-5. December starts an experiment with two committed objectives a month *(alunduil-chezmoi#1146 comment, 2026-12-12)*.
+3. Unmilestoned blockers hide the ranked work, so they move into the milestones they block *(alunduil-chezmoi#1333)*.
+4. December starts two committed objectives a month as an experiment *(alunduil-chezmoi#1146 comment, 2026-12-12)*.
 
-## 5. Still tuning — *the landing*
+## 5. Upside-down key results — *the turn*
 
-1. Issues are the tactical work, and key results are the output I grade *(alunduil-chezmoi#1443)*.
-2. Scoring moves into one skill I run weekly *(alunduil/agent-plugins#4)*.
-3. Why milestones don't account for their dependencies is still open.
-4. One month is fully scored so far.
+1. Reading the setup back, I find key results scored by closing issues *(milestones skill: "closing issues finishes it")*.
+2. Issues track the tactical work toward a key result.
+3. A key result is an output or an observable state, graded like a progress bar.
+4. I file the fix to the skill *(alunduil-chezmoi#1443)*.
 
-## Open
+## 6. Still tuning — *the landing*
 
-- The one moment of change. Candidates, as events: the afternoon I tried
-  OKRs (scene 2), the objective whose issues all closed while its key result
-  scored 0.0 (scene 3), or seeing that issue closures were standing in for
-  key results (scene 5, 1). Author's call, in their words.
-- Scene 3, beat 3: what the 0.0 score showed the author.
-- Scene 4 may be an overloaded scene: ranking and blockers are two changes.
-- Colin Boylan's "No snacking" URL, if the landing uses it.
+1. Scoring moves into one skill I run weekly *(alunduil/agent-plugins#4)*.
+2. Why milestones don't account for their dependencies is still open.
+3. One month is fully scored so far *(2026-11)*.
