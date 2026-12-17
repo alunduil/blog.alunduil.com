@@ -17,7 +17,7 @@ concurrency:
 jobs:
   check-renovate-commits:
     name: Check Renovate branch commits
-    uses: alunduil/renovate-config/.github/workflows/check-renovate-commits.yml@71bab71543ed59ba8a230740cff64220ff66861b # main
+    uses: alunduil/renovate-config/.github/workflows/check-renovate-commits.yml@c5912f761fc2bb28d275bfc930372e46df025b45 # main
     permissions:
       contents: read
       pull-requests: read
