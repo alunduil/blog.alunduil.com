@@ -1,6 +1,6 @@
 ---
 name: digest
-description: Weekly (or arbitrary cadence) review of GitHub activity, monthly milestones across every Inbox repo, Readwise highlights, Reader archives, and Todoist completions and upcoming tasks, plus an interactive check-in on books (Readwise Books: what you're reading, with completions inferred from whatever dropped off the active list) and games (Notion Media Log: recent Finished games, and dates for undated ones) — surfaces raw material for brainstorming blog posts. Use via /digest [cadence] where cadence is `Nd|Nw|Nm|Ny` (e.g. `7d`, `4w`, `6m`); defaults to `7d` when no cadence is given. Output is thematically clustered in chat with a milestone review (scores, month-end closes, velocity) and milestone-system findings; the only side effects are book shelf and game row updates, and milestone scores, closes, and key-result gap issues you confirm, plus idea or milestone-system issues and Todoist tasks on request. Promising kernels → `gh issue create --label idea`.
+description: Weekly (or arbitrary cadence) review of GitHub activity, monthly milestones across every Inbox repo, Readwise highlights, Reader archives, and Todoist completions and upcoming tasks, plus an interactive check-in on books (Readwise Books: what you're reading, with completions inferred from whatever dropped off the active list) and games (Notion Media Log: recent Finished games that have no review yet) — surfaces raw material for brainstorming blog posts. Use via /digest [cadence] where cadence is `Nd|Nw|Nm|Ny` (e.g. `7d`, `4w`, `6m`); defaults to `7d` when no cadence is given. Output is thematically clustered in chat with a milestone review (scores, month-end closes, velocity) and milestone-system findings; the only side effects are book shelf and game row updates, and milestone scores, closes, and key-result gap issues you confirm, plus idea or milestone-system issues and Todoist tasks on request. Promising kernels → `gh issue create --label idea`.
 ---
 
 # Digest
@@ -75,17 +75,18 @@ Fetch Readwise, Reader, and Todoist for the same window via MCP (using `window.s
 
 **Games — Notion Playing tracker (`collection://a37ceaff-e104-4298-b117-aa6ca386a0e6`).**
 
-- *Finished rows*: one `notion-query-data-sources` call in SQL mode: `SELECT "Title", "date:Finished:start" FROM "<collection>" WHERE "Status" = 'Finished' AND ("date:Finished:start" >= '<since>' OR "date:Finished:start" IS NULL)`. A dated row is a *recent* finish and needs no question. An *undated* row needs the author to say whether it finished recently, and on which day.
+- *Finished rows*: one `notion-query-data-sources` call in SQL mode: `SELECT "Title", "date:Finished:start" FROM "<collection>" WHERE "Status" = 'Finished' AND "date:Finished:start" >= '<since>'`. These are the *recent* finishes. A Finished row with no date is an old finish; leave it out.
+- *Already reviewed*: search each recent finish, and each game the author names in reply, in `src/content/reviews/` and in open and closed `Review: <title>` issues (`gh search issues --repo alunduil/blog.alunduil.com --match title --json number,title,state <title>`). A match is settled: report it with its review or issue, and leave it out of step 5.
 - Writes:
-  - An undated row the author dates → `notion-update-page` `update_properties` with `"date:Finished:start"`.
+  - A game the author names as finished in the window → `notion-update-page` `update_properties` with `"Status":"Finished"` and `"date:Finished:start"`.
   - A game the author names as newly started with no row (`"Title" LIKE` the name finds none) → `notion-create-pages` under the `data_source_id` with `Title` and `"Status":"Active"` only.
 
 Before synthesis:
 
-1. **Read** the books' known-active set, the books on hiatus, the settled books, and the games' recent and undated Finished rows.
+1. **Read** the books' known-active set, the books on hiatus, the settled books, and the games' recent Finished rows with their review matches.
 2. **Prompt and stop**, with two questions:
    - Books: show the known-active titles and ask "what are you actually reading right now — and did you finish, abandon, or set aside for later any of the rest?" Also list the books on hiatus and ask whether any resumed.
-   - Games: report the recent finishes. List the undated Finished titles and ask which finished recently, and on which day. Ask whether a newly started game is missing from the tracker.
+   - Games: report the recent finishes. Ask whether any other game finished in the window, and on which day, and whether a newly started game is missing from the tracker.
 
    These two questions are the *entire* message — no themes, no digest, nothing after them. Wait for the author's reply before doing anything else.
 3. **Classify, then write back.** A "currently reading" list omits hiatus titles too, so the drop set mixes finished, abandoned, and hiatus. Resolve each drop to a disposition from the author's reply; if the reply doesn't say, **ask** before writing (a wrong Finish needs a manual revert). An answer title outside the known-active set is **newly started**; a title in both is unchanged. Apply each source's writes, including the Finished dates the author gave.
