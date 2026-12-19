@@ -36,9 +36,9 @@ authoritative description. The writing pipeline:
 
 Utilities:
 
-- `digest` — cluster a window of GitHub, Readwise, Reader, and Todoist
-  activity, plus a check-in on the Readwise Books shelves and the Notion
-  Media Log's games, into post kernels.
+- `digest` — find post kernels in a window of GitHub, Readwise, Reader,
+  and Todoist activity, finished games in the Notion Media Log, and a
+  check-in on the Readwise Books shelves.
   `/digest [Nd|Nw|Nm|Ny]` (default `7d`).
 - `tag-suggest` — propose frontmatter tags for a draft; applies only
   after confirmation. `/tag-suggest <path>`.
