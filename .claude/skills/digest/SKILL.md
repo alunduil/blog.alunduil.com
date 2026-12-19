@@ -1,11 +1,11 @@
 ---
 name: digest
-description: Weekly (or arbitrary cadence) review of GitHub activity, monthly milestones across every Inbox repo, Readwise highlights, Reader archives, and Todoist completions and upcoming tasks, plus an interactive check-in on books (Readwise Books: what you're reading, with completions inferred from whatever dropped off the active list) and games (Notion Media Log: recent Finished games that have no review yet) — surfaces raw material for brainstorming blog posts. Use via /digest [cadence] where cadence is `Nd|Nw|Nm|Ny` (e.g. `7d`, `4w`, `6m`); defaults to `7d` when no cadence is given. Output is thematically clustered in chat with a milestone review (scores, month-end closes, velocity) and milestone-system findings; the only side effects are book shelf updates, and milestone scores, closes, and key-result gap issues you confirm, plus idea or milestone-system issues and Todoist tasks on request. Promising kernels → `gh issue create --label idea`.
+description: Weekly (or arbitrary cadence) review of GitHub activity, monthly milestones across every Inbox repo, Readwise highlights, Reader archives, and Todoist completions and upcoming tasks, plus finished games from the Notion Media Log and an interactive check-in on books (Readwise Books: what you're reading, with completions inferred from whatever dropped off the active list) — surfaces raw material for brainstorming blog posts. Use via /digest [cadence] where cadence is `Nd|Nw|Nm|Ny` (e.g. `7d`, `4w`, `6m`); defaults to `7d` when no cadence is given. Output is thematically clustered in chat with a milestone review (scores, month-end closes, velocity) and milestone-system findings; the only side effects are book shelf updates; milestone scores, closes, and key-result gap issues you confirm; and idea issues, milestone-system issues, and Todoist tasks you request. Promising kernels → `gh issue create --label idea`.
 ---
 
 # Digest
 
-Pipeline: **collect → analyze data (incl. reading and playing check-in, milestone scoring, month-end milestone review, and milestone lookback) → synthesize themes → analyze themes → present**. Each stage has a different owner; keep them separate. The check-in, milestone scoring with its gap issues, and month-end review are the interactive write-back steps, and §5 writes Todoist tasks on request. Everything else is read-only.
+Pipeline: **collect → analyze data (incl. book check-in, milestone scoring, month-end milestone review, and milestone lookback) → synthesize themes → analyze themes → present**. Each stage has a different owner; keep them separate. The check-in, milestone scoring with its gap issues, and month-end review are the interactive write-back steps, and §5 writes Todoist tasks on request. Everything else is read-only.
 
 **Hard gate: the interactive steps block synthesis.** Present the reading question *alone*, as the only content of its message, and stop. Send each of these alone in the same way: the review question (§2 step 5), the milestone scoring proposals, and the month-end close proposals (§2). Synthesize, score, and print themes once the author has answered. Completions from the check-in add and reshape themes, and holding the themes back keeps the questions visible.
 
@@ -52,16 +52,15 @@ JSON shape:
 
 ## 2. Analyze data (Claude pre-synthesis)
 
-Fetch Readwise, Reader, and Todoist for the same window via MCP (using `window.since`, append `T00:00:00Z`), then run the reading and playing check-in:
+Fetch Readwise, Reader, Todoist, and Notion for the same window via MCP (using `window.since`, append `T00:00:00Z`), then run the book check-in:
 
 - `readwise_list_highlights` — `highlighted_at_gt=<since>T00:00:00Z`, `page_size=100`, `response_fields=["text","note","url","highlighted_at","book_title","book_author"]`.
 - `reader_list_documents` — `location="archive"`, `updated_after=<since>T00:00:00Z`, `limit=100`, `response_fields=["title","author","source","url","last_moved_at","saved_at","category","first_opened_at"]`. **Omit the category filter** — Reader's save/dismiss flow already filters at feed-time, so archive = engaged-with.
 - Todoist completions — `user-info` for the author's `userId` and timezone, then `find-activity` with `objectType="task"`, `eventType="completed"`, `initiatorId=<userId>`, `dateFrom=<since>T00:00:00Z`, `dateTo=<window.now>`, `limit=100`, paging on `cursor`.
 - Todoist plans — `find-tasks-by-date` with `startDate="today"`, `daysCount=14`, `limit=100`: overdue and upcoming tasks. Planning context for themes, never a kernel by itself.
+- Finished games — Notion Playing tracker (`collection://a37ceaff-e104-4298-b117-aa6ca386a0e6`), one `notion-query-data-sources` call in SQL mode: `SELECT "Title", "date:Finished:start" FROM "<collection>" WHERE "Status" = 'Finished' AND "date:Finished:start" >= '<since>'`. The author keeps this tracker current, so report its rows as they stand. Undated rows are old finishes.
 
-**Reading and playing check-in** — only books take a question, because the digest records book completions itself while the author keeps the games tracker current by hand.
-
-**Books — Readwise Books (`books_*` tools).** Derive completions from one "what's active now?" answer. Every known-active title absent from the answer is a **drop**, and resolves to one of three dispositions: finished, abandoned, or **hiatus** — a title the author put down to resume later. The digest writes only `status`, `started_reading_at`, and `finished_reading_at`, and leaves rating, review, and page counts to the author.
+**Book check-in — Readwise Books (`books_*` tools).** Derive completions from one "what's active now?" answer. Every known-active title absent from the answer is a **drop**, and resolves to one of three dispositions: finished, abandoned, or **hiatus** — a title the author put down to resume later. The digest writes only `status`, `started_reading_at`, and `finished_reading_at`, and leaves rating, review, and page counts to the author.
 
 - *Known-active*: `books_list_books` `status="currently_reading"`.
 - *On hiatus*: `want_to_read` books with a `started_reading_at`, a non-null `progress`, or sessions. The rest of `want_to_read` is unstarted.
@@ -73,29 +72,24 @@ Fetch Readwise, Reader, and Todoist for the same window via MCP (using `window.s
   - **resumed** from hiatus → `status="currently_reading"`.
   - **newly started** → find it with `books_list_books` (ISBN or ASIN when known, else scan by title) → `status="currently_reading"` with `started_reading_at`; when the library lacks it, `books_create_books` with `status="currently_reading"`, identifying the book by `isbn` first, then `asin`, then `title` with `author`.
 
-**Games — Notion Playing tracker (`collection://a37ceaff-e104-4298-b117-aa6ca386a0e6`).**
-
-- *Finished rows*: one `notion-query-data-sources` call in SQL mode: `SELECT "Title", "date:Finished:start" FROM "<collection>" WHERE "Status" = 'Finished' AND "date:Finished:start" >= '<since>'`. These are the *recent* finishes. A Finished row with no date is an old finish; leave it out.
-- *Already reviewed*: search each recent finish in `src/content/reviews/` and in open and closed `Review: <title>` issues (`gh search issues --repo alunduil/blog.alunduil.com --match title --json number,title,state <title>`). A match is settled: report it with its review or issue, and leave it out of step 5.
-
 Before synthesis:
 
-1. **Read** the books' known-active set, the books on hiatus, the settled books, and the games' recent Finished rows with their review matches.
-2. **Prompt and stop**, with one question. Show the known-active titles and ask "what are you actually reading right now — and did you finish, abandon, or set aside for later any of the rest?" Also list the books on hiatus and ask whether any resumed. Report the games' recent finishes above it.
+1. **Read** the known-active set, the books on hiatus, and the settled books.
+2. **Prompt and stop**, with one question. Show the known-active titles and ask "what are you actually reading right now — and did you finish, abandon, or set aside for later any of the rest?" Also list the books on hiatus and ask whether any resumed.
 
-   The question and the lists it needs are the *entire* message — no themes, no digest, nothing after them. Wait for the author's reply before doing anything else.
-3. **Classify, then write back.** A "currently reading" list omits hiatus titles too, so the drop set mixes finished, abandoned, and hiatus. Resolve each drop to a disposition from the author's reply; if the reply doesn't say, **ask** before writing (a wrong Finish needs a manual revert). An answer title outside the known-active set is **newly started**; a title in both is unchanged. Apply the book writes.
-4. Show the derived diff (finished / abandoned / hiatus / resumed / started / unchanged, plus the settled books and the recent games) and confirm in one line before moving on.
-5. **Run `review-draft`'s gate while the work is fresh.** If anything finished — books in this check-in, settled books, or recent games — send one more message listing those titles and asking `review-draft` §1's question for each; for a magazine or anthology issue, ask which story carries it. Wait for the reply and apply §1's go/no-go.
+   That question and its lists are the *entire* message. Wait for the author's reply before doing anything else.
+3. **Classify, then write back.** A "currently reading" list omits hiatus titles too, so the drop set mixes finished, abandoned, and hiatus. Resolve each drop to a disposition from the author's reply; if the reply doesn't say, **ask** before writing (a wrong Finish needs a manual revert). An answer title outside the known-active set is **newly started**; a title in both is unchanged. Apply the writes.
+4. Show the derived diff (finished / abandoned / hiatus / resumed / started / unchanged, plus the settled books and the finished games) and confirm in one line before moving on.
+5. **Run `review-draft`'s gate while the work is fresh.** Skip a finished game that has a review in `src/content/reviews/` or a `Review: <title>` issue, open or closed (`gh search issues --repo alunduil/blog.alunduil.com --match title --json number,title,state <title>`), and report that review or issue. For everything else that finished — books in this check-in, settled books, and games — send one more message that lists the titles and asks `review-draft` §1's question for each. For a magazine or anthology issue, ask which story carries it. Wait for the reply and apply §1's go/no-go.
 
-A **finished** item that passes the gate is a **completion** kernel for synthesis (review, almost always `[short]` — see §4); its answer goes verbatim into the idea issue's Spark. One that fails stays a shelf or Media Log entry. **Abandoned** items are just recorded — a did-not-finish can still seed commentary, but only if the author calls it out. Still-active and newly-started items are light "currently reading/playing" context that colors adjacent themes (e.g. a game whose mechanics echo a work post).
+A **finished** item that passes the gate is a **completion** kernel for synthesis (review, almost always `[short]` — see §4); its answer goes verbatim into the idea issue's Spark. One that fails stays a shelf or Media Log entry. **Abandoned** items are just recorded — a did-not-finish can still seed commentary, but only if the author calls it out. Still-active and newly-started books are light "currently reading" context that colors adjacent themes.
 
 If a source's MCP is unavailable, note which (e.g. "Readwise Books unavailable — skipped the book check-in") and continue with the rest.
 
 Mechanical patterns to extract before synthesis:
 
 - **Cross-source links**: archived Reader docs whose `url` matches a Readwise highlight → tag `has_highlights = true`. A highlight is a stronger engagement signal than archive alone.
-- **Completion arcs**: issues that appear in both `issues_opened` and `issues_closed` within the window, plus books and games finished in this run's check-in, plus Todoist tasks completed in the window that close out work the other sources show. Narrative-ready ("started and finished this week"; "finished this book/game — worth a review").
+- **Completion arcs**: issues that appear in both `issues_opened` and `issues_closed` within the window, plus books and games finished in the window, plus Todoist tasks completed in the window that close out work the other sources show. Narrative-ready ("started and finished this week"; "finished this book/game — worth a review").
 - **Cross-project signals**: use `repos[].days_active` to spot repos with simultaneous activity bursts. Same kind of work hitting multiple repos on the same days is often a single underlying decision worth surfacing.
 - **Truncation**: if `window.truncated` is non-empty (excluding `commits`-only — PR dedup destroys most raw items so commits-only truncation is usually noise), surface as a warning above the themed clusters.
 
