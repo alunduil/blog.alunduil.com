@@ -10,11 +10,6 @@
       "description": "Bump pnpm in mise.toml and package.json's packageManager together so the pnpm mise installs matches the version pnpm switches to.",
       "matchPackageNames": ["pnpm"],
       "groupName": "pnpm"
-    },
-    {
-      "description": "No required check runs this third-party action: Weekly's dry run skips the issue report.",
-      "matchPackageNames": ["peter-evans/create-issue-from-file"],
-      "automerge": false
     }
   ]
 }
