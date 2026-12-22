@@ -10,7 +10,7 @@
  *     pnpm note-length:check
  */
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import {   join   } from 'node:path'
 
 import { renderFeedMarkdown } from "../src/utils/feedMarkdown.ts";
 import { NOTES_PATH, plainText } from "../src/utils/notes.ts";
