@@ -29,6 +29,17 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: tox-dev/action-pre-commit-uv@9316eafda3550b0365575c60b9f53725a81d0cfd # v1.1.2
 
+  fix-renovate-hooks:
+    name: Fix hooks on Renovate branches
+    uses: alunduil/renovate-config/.github/workflows/fix-renovate-hooks.yml@cecf1358583b3d2294d199adbb031b2e2f9e6b56 # main
+    permissions:
+      contents: read
+      id-token: write
+    # Prettier, the one fixing hook that needs more than pre-commit, runs from
+    # node_modules.
+    with:
+      node-version-file: mise.toml
+
   bats:
     name: Test skill scripts
     runs-on: ubuntu-26.04
