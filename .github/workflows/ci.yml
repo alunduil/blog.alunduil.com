@@ -1,9 +1,9 @@
 name: CI
 
-# Every check that gates a pull request. AGENTS.md carries the splitting and
-# naming rules. No push trigger: main takes changes only through a pull
-# request under required checks, so a push run would re-test a tree the pull
-# request already cleared.
+# Every check that gates a pull request, and the job that commits hook fixes to
+# Renovate branches. AGENTS.md carries the splitting and naming rules. No push
+# trigger: main takes changes only through a pull request under required
+# checks, so a push run would re-test a tree the pull request already cleared.
 on:
   pull_request:
 
@@ -28,6 +28,17 @@ jobs:
           install_args: node pnpm lychee
       - run: pnpm install --frozen-lockfile
       - uses: tox-dev/action-pre-commit-uv@9316eafda3550b0365575c60b9f53725a81d0cfd # v1.1.2
+
+  fix-renovate-hooks:
+    name: Fix hooks on Renovate branches
+    uses: alunduil/renovate-config/.github/workflows/fix-renovate-hooks.yml@cecf1358583b3d2294d199adbb031b2e2f9e6b56 # main
+    permissions:
+      contents: read
+      id-token: write
+    # Of the hooks that fix files, only prettier needs Node and the lockfile's
+    # packages.
+    with:
+      node-version-file: mise.toml
 
   bats:
     name: Test skill scripts
