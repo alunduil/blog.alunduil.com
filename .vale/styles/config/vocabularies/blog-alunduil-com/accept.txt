@@ -200,6 +200,7 @@ integrations
 reachability
 triaging
 agentic
+eval
 linters
 worktrees
 homelab
@@ -229,3 +230,5 @@ else's
 Fratantoni
 Fratantoni's
 Willison
+Doerr's
+Boylan
