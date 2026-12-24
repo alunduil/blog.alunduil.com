@@ -1,30 +1,36 @@
 # What the Single Reports Missed — review spine
 
-Nancy G. Leveson and Clark S. Turner, "An Investigation of the Therac-25
-Accidents", *IEEE Computer*, July 1993. Six overdoses from a radiation
-therapy machine, 1985–1987, reconstructed from lawsuits and regulator files.
+**Work:** Nancy G. Leveson and Clark S. Turner, "An Investigation of the
+Therac-25 Accidents", *IEEE Computer*, July 1993.
 
-**Thesis (opening):** Read it because it's "an excellent example of how the
-full timeline for an incident points out problems that weren't obvious to
-handlers of different pieces at different times." I read it dry; nothing
-jumped out, but I finished with a good understanding of the events.
+## Opening
 
-**Measure:** the incident reports I've read, public and at work, and the ones
-I've written — each stops at its own incident.
+1. **Thesis:** read it because it's "an excellent example of how the full
+   timeline for an incident points out problems that weren't obvious to
+   handlers of different pieces at different times."
+2. The object: six overdoses, 1985–1987, reconstructed from lawsuits and
+   regulator files.
+3. The measure: "my experience reading other incident reports public or at
+   work along with the ones I've crafted in the past."
+4. The read: dry, nothing stood out, but "I had a good understanding of the
+   events after."
 
 ## Supporting points
 
-1. One report's wrong cause hid the next accidents — evidence: Hamilton
-   (1985) blamed on a microswitch AECL couldn't make fail, plus a "five
-   orders of magnitude" safety claim; Yakima staff cited that claim for
-   not suspecting an overdose and filed a striped burn "cause unknown";
-   a second Yakima burn (1987) exposed the software, and the FDA suspected
-   Hamilton was the same fault.
-2. The trigger alone didn't decide the outcome — evidence: the bug behind
-   the Tyler deaths only blew fuses on the Therac-20, which kept the
-   hardware interlocks the Therac-25 dropped.
+1. One report's wrong cause hid the next accidents.
+   1. AECL blames Hamilton on a microswitch it can't make fail *(1985, p. 26)*.
+   2. AECL claims "five orders of magnitude" better safety *(p. 26)*.
+   3. Yakima staff cite that claim and file a striped burn "cause unknown"
+      *(1985, p. 27)*.
+   4. A second Yakima burn exposes a software race *(1987, p. 33)*.
+   5. The FDA suspects Hamilton was the same fault *(p. 33)*.
+2. The trigger alone didn't decide the outcome.
+   1. The Tyler bug only blows fuses on the Therac-20 *(p. 29)*.
+   2. The Therac-20 kept the hardware interlocks the Therac-25 dropped
+      *(p. 29)*.
 
 ## Close
 
-The layout interleaves the timeline with sidebars on parts of the machine;
-expect a second read if you don't hold much context.
+1. The timeline interleaves with sidebars on the software, operator
+   interface, and turntable *(pp. 20–25)*.
+2. Expect a second read if you don't hold much context.
