@@ -7,13 +7,14 @@ Therac-25 Accidents", *IEEE Computer*, July 1993.
 
 1. **Thesis:** read it because it's "an excellent example of how the full
    timeline for an incident points out problems that weren't obvious to
-   handlers of different pieces at different times."
+   handlers of different pieces at different times so you can see how the
+   contributing factors and triggers interacted."
 2. The object: six overdoses, 1985–1987, reconstructed from lawsuits and
    regulator files.
 3. The measure: "my experience reading other incident reports public or at
    work along with the ones I've crafted in the past."
-4. The read: dry, nothing stood out, but "I had a good understanding of the
-   events after."
+4. The read: "a fascinating read"; "I had a good understanding of the events
+   after."
 
 ## Supporting points
 
