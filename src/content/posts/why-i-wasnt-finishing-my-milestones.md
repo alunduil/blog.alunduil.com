@@ -1,10 +1,12 @@
 ---
 pubDatetime: 2027-01-12T08:00:00Z
-title: Milestones as Measurements
+title: Why I Wasn't Finishing My Milestones
 type: story
-description: "Placeholder until the body is finished."
+description: "I kept closing issues and not finishing my milestones. Then I found the rule I'd written that said closing issues was enough."
 tags:
+  - agentic-coding
   - methodology
+linkedin: true
 ---
 
 On 2026-07-18 I [tightened the settings][harden] for Renovate, the tool that
@@ -115,12 +117,12 @@ choose from.
 
 So I [filed one more][fix], to take the rule out.
 
-What I'm working towards is a software factory for my personal projects. I want
-an agent that is always available, and I want to direct it through interfaces
-as small as a GitHub issue and a pull request review. Email and Matrix might
-join them, but I haven't decided. An agent like that could close issues all
-night, and in the morning the closed issues could only tell me that it had been
-busy.
+Taking the rule out matters because of what I'm working towards, which is a
+software factory for my personal projects. I want an agent that is always
+available, and I want to direct it through interfaces as small as a GitHub
+issue and a pull request review. Email and Matrix might join them, but I
+haven't decided. An agent like that could close issues all night, and in the
+morning the closed issues could only tell me that it had been busy.
 
 Without deterministic verification I don't trust that setup at all. A key
 result with its own check is the eval I want on the agent's work. The check
