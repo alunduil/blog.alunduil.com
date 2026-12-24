@@ -18,7 +18,7 @@ Therac-25 Accidents", *IEEE Computer*, July 1993.
 
 ## Supporting points
 
-1. One report's wrong cause hid the next accidents.
+1. One report's wrong cause hid a later accident.
    1. AECL blames Hamilton on a microswitch it can't make fail *(1985, p. 26)*.
    2. AECL claims "five orders of magnitude" better safety *(p. 26)*.
    3. Yakima staff cite that claim and file a striped burn "cause unknown"
