@@ -63,8 +63,9 @@ tuned.
 
 ## 6. Still tuning — *the landing*
 
-1. The fix to the skill and the single scoring skill are both still open issues *(alunduil-chezmoi#1443, alunduil/agent-plugins#4)*.
-2. Claude does more of the project management, so it could close every issue and still miss the result.
-3. A key result with its own check is the eval I want on that work, and the guardrail around it *(alunduil/agent-plugins#4: issue state is never evidence of a score)*.
-4. Why milestones don't account for their dependencies is still open.
-5. November is the only month with most of its scores in, and some of its milestones are still open *(2026-11)*.
+1. I'm working towards a software factory: an always available agent, directed through issues and pull request reviews.
+2. Closed issues could only tell me the agent had been busy.
+3. A key result with its own check is the eval, the same for a person or an agent *(alunduil/agent-plugins#4: issue state is never evidence of a score)*.
+4. The fix to the skill and the scoring skill are both still open issues *(alunduil-chezmoi#1443, alunduil/agent-plugins#4)*.
+5. Why milestones lose track of their dependencies is still open *(alunduil-chezmoi#1087)*.
+6. November's repo guide objective stands at 0.92, two repositories short *(network-arbitrary and zfs-replicate have no AGENTS.md, checked 2026-12-24)*.
