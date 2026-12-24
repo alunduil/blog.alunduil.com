@@ -59,6 +59,23 @@ to stop me working on one. The next day I [took the rule out][ungate], and the
 day after that the January issue, a new version of the theme this blog runs on,
 was done.
 
+Late in October I set an objective for three of my Haskell libraries: a pull
+request should get its test results within ten minutes. The slowest step was
+installing GHC, the Haskell compiler, so I filed an issue in each library to
+[restore it from a cache][cache]. All three were closed by 2026-10-27. Under my
+old milestones, that would have been the end of it.
+
+On 2026-11-07 my weekly [digest][digest] scored the key results against live
+numbers for the first time. Every issue I had filed for the objective was
+closed, and the key result they were for [came back as 0.0][score]. It had never
+asked whether I built a cache. It asked whether the compiler was ready within 60
+seconds in nine runs out of ten, and about one run in ten was still installing it
+from scratch.
+
+Neither one was wrong. I had done the work I said I would do, and pull requests
+were still waiting on the compiler. The closed issues could only tell me about
+the work.
+
 [harden]: https://github.com/alunduil/collection-json.hs/pull/169
 [unblock]: https://github.com/alunduil/collection-json.hs/pull/181
 [align]: https://github.com/alunduil/collection-json.hs/pull/184
@@ -70,3 +87,6 @@ was done.
 [gate]: https://github.com/alunduil/alunduil-chezmoi/pull/355
 [refused]: https://github.com/alunduil/alunduil-chezmoi/issues/912
 [ungate]: https://github.com/alunduil/alunduil-chezmoi/pull/919
+[cache]: https://github.com/alunduil/collection-json.hs/issues/428
+[digest]: /posts/the-bottleneck-isnt-the-blank-page
+[score]: https://github.com/alunduil/blog.alunduil.com/issues/840
