@@ -115,6 +115,27 @@ choose from.
 
 So I [filed one more][fix], to take the rule out.
 
+What I'm working towards is a software factory for my personal projects. I want
+an agent that is always available, and I want to direct it through interfaces
+as small as a GitHub issue and a pull request review. Email and Matrix might
+join them, but I haven't decided. An agent like that could close issues all
+night, and in the morning the closed issues could only tell me that it had been
+busy.
+
+Without deterministic verification I don't trust that setup at all. A key
+result with its own check is the eval I want on the agent's work. The check
+gives the same answer whoever did the work and however many issues they closed
+on the way. An LLM is just another actor, like any human, so I want all of us
+to have the same safety systems helping us reach the goals we share.
+
+I'm not there yet. The rule I found is [still in the skill][fix], and the skill
+that would score every key result from its own check is [still an
+issue][scorer]. I can't tell yet why my milestones keep losing track of the
+work they depend on. One of November's objectives is still open as December
+ends. It says that every coding agent reads the same guide in each of my
+repositories, and it stands at 0.92. Two repositories out of sixteen don't have
+the guide.
+
 [harden]: https://github.com/alunduil/collection-json.hs/pull/169
 [unblock]: https://github.com/alunduil/collection-json.hs/pull/181
 [align]: https://github.com/alunduil/collection-json.hs/pull/184
@@ -134,3 +155,4 @@ So I [filed one more][fix], to take the rule out.
 [audit-issue]: https://github.com/alunduil/alunduil-chezmoi/issues/1332
 [blockers]: https://github.com/alunduil/alunduil-chezmoi/pull/1333
 [fix]: https://github.com/alunduil/alunduil-chezmoi/issues/1443
+[scorer]: https://github.com/alunduil/agent-plugins/issues/4
