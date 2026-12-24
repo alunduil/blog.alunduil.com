@@ -4,9 +4,9 @@
 
 Logline: the moment I saw that closing issues had been standing in for key
 results. Issues track the tactical work toward an outcome, and the key
-result is the output I grade. The story opens on Scene 1, picking the next
-issue from a backlog of about a thousand by last update, and lands on
-Scene 6, a method still being tuned.
+result is the output I grade. The story opens on Scene 1, finished work
+that undoes other finished work, and lands on Scene 6, a method still being
+tuned.
 
 **Anchors beyond the beats.**
 
@@ -21,13 +21,15 @@ Scene 6, a method still being tuned.
   and upside down key result since the tickets should be created to track
   the tactical work towards the outcome and aid delivery of a key result."
 
-## 1. Picking by last update — *the opposite*
+## 1. Work that undoes work — *the opposite*
 
-1. The Inbox board pulls every open issue under three owners into one Backlog *(alunduil-infrastructure#62)*.
-2. I pick the next issue almost at random, by last update.
-3. That works while the Backlog holds hundreds.
-4. The Backlog now hovers around a thousand or more *(1,124 unblocked Backlog cards, alunduil-infrastructure#1397)*.
-5. I need something precise enough to run like a factory output line.
+1. I tighten one library's Renovate settings *(collection-json.hs#169, 2026-07-18)*.
+2. A week later I switch off the security alerts I had just switched on *(collection-json.hs#181, 2026-07-25)*.
+3. The next morning I take out the weekly schedule and branch setting *(collection-json.hs#184, 2026-07-26)*.
+4. In September the alerts go back on *(collection-json.hs#366, 2026-09-28)*.
+5. Every change merges, so a count of finished work looks healthy.
+6. I pick most work from one board by last update, close to random.
+7. The board can't say whether closing an issue gets me anywhere *(around a thousand open issues)*.
 
 ## 2. One afternoon of OKRs — *the lift*
 
