@@ -18,17 +18,17 @@ Therac-25 Accidents", *IEEE Computer*, July 1993.
 
 ## Supporting points
 
-1. One report's wrong cause hid a later accident.
+1. One report's likely wrong cause helped to hide a later accident.
    1. AECL blames Hamilton on a microswitch it can't make fail *(1985, p. 26)*.
    2. AECL claims "five orders of magnitude" better safety *(p. 26)*.
-   3. Yakima staff cite that claim and file a striped burn "cause unknown"
-      *(1985, p. 27)*.
+   3. Yakima staff record a striped burn as "cause unknown"; their physicist
+      later cites that claim *(1985, p. 27)*.
    4. A second Yakima burn exposes a software race *(1987, p. 33)*.
    5. The FDA suspects Hamilton was the same fault *(p. 33)*.
 2. The trigger alone didn't decide the outcome.
-   1. The Tyler bug only blows fuses on the Therac-20 *(p. 29)*.
-   2. The Therac-20 kept the hardware interlocks the Therac-25 dropped
-      *(p. 29)*.
+   1. On the Therac-20, the Tyler bug does no more than blow fuses *(p. 29)*.
+   2. The Therac-20 kept hardware interlocks that the Therac-25 largely
+      replaced with software *(pp. 20, 25, 29)*.
 
 ## Close
 
