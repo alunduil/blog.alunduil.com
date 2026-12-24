@@ -76,6 +76,24 @@ Neither one was wrong. I had done the work I said I would do, and pull requests
 were still waiting on the compiler. The closed issues could only tell me about
 the work.
 
+The same thing was true of the whole board. By 2026-11-28 I had finished 332
+issues that month, and [twenty-nine of them][audit] belonged to an objective I
+had ranked for November. I use the months to say what comes first, so working
+ahead is allowed. But I had ranked that work first, and nine times out of ten I
+was finishing something else.
+
+The week before, I had read an article by Colin Boylan about [low-effort work
+that feels rewarding and changes little][snacking]. He calls it snacking. "The
+default position for a smart team without a clear plan is to snack," he writes.
+I had a plan by then, and I was snacking anyway.
+
+The work I had ranked first was stuck. Of the sixty-two open issues in the
+nearest three months, thirty-three were blocked, and most of what blocked them
+sat in no milestone at all. One Renovate issue, a week old, was at the root of
+[seventy chains][audit-issue] of blocked work, and nothing on the board said
+that it mattered. I [moved the blockers][blockers] into the milestones they
+were holding up. The Renovate issue was closed the same morning.
+
 [harden]: https://github.com/alunduil/collection-json.hs/pull/169
 [unblock]: https://github.com/alunduil/collection-json.hs/pull/181
 [align]: https://github.com/alunduil/collection-json.hs/pull/184
@@ -90,3 +108,7 @@ the work.
 [cache]: https://github.com/alunduil/collection-json.hs/issues/428
 [digest]: /posts/the-bottleneck-isnt-the-blank-page
 [score]: https://github.com/alunduil/blog.alunduil.com/issues/840
+[audit]: https://github.com/alunduil/blog.alunduil.com/issues/840
+[snacking]: https://www.intercom.com/blog/first-rule-prioritization-no-snacking/
+[audit-issue]: https://github.com/alunduil/alunduil-chezmoi/issues/1332
+[blockers]: https://github.com/alunduil/alunduil-chezmoi/pull/1333

@@ -108,6 +108,7 @@ MADR
 Nygard
 Doerr
 Doerr's
+Boylan
 
 # Syndication tooling and protocols
 (?i)dlvr
