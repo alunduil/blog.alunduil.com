@@ -45,12 +45,12 @@ tuned.
 2. Its key result scores 0.0: one run in ten still misses the cache.
 3. The issues say the work is done, and the key result says pull requests still wait.
 
-## 4. Months as a ranking — *the reshaping*
+## 4. Snacking with a plan — *the reshaping*
 
-1. Almost nothing closes in its own month *(7 of 475 in October, #840 comment 2026-11-28)*.
-2. I use the months to rank priority, not as targets *(alunduil-chezmoi#1332)*.
-3. Unmilestoned blockers hide the ranked work, so they move into the milestones they block *(alunduil-chezmoi#1333)*.
-4. December starts two committed objectives a month as an experiment *(alunduil-chezmoi#1146 comment, 2026-12-12)*.
+1. Most of what I finish isn't what I ranked first *(29 of 332 closes in November, #840 comment 2026-11-28)*.
+2. An article names the habit: snacking *(Colin Boylan, Intercom, archived in Reader 2026-11-22)*.
+3. The ranked work is stuck behind blockers with no milestone *(33 of 62 near-term issues, alunduil-chezmoi#1332)*.
+4. The blockers move into the milestones they block *(alunduil-chezmoi#1333)*.
 
 ## 5. Upside-down key results — *the turn*
 
