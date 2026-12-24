@@ -94,6 +94,27 @@ sat in no milestone at all. One Renovate issue, a week old, was at the root of
 that it mattered. I [moved the blockers][blockers] into the milestones they
 were holding up. The Renovate issue was closed the same morning.
 
+Two weeks later I was still asking why I wasn't finishing my milestones and kept
+working on other things. I write down how I work in skills, and I file issues to
+make them more exact over time, so on 2026-12-13 I went to the milestones skill
+for the answer. It says that key results are "measurable outcomes that prove the
+objective." A few lines further down it sorts them into two kinds, and the first
+kind comes with a short rule: "closing issues finishes it."
+
+The rule wasn't left over from the old milestones. It had [gone in][blockers] on
+2026-11-28, in the same change that moved the blockers. By then I had already
+watched a key result come back as 0.0 with every issue closed.
+
+It's upside down. I create an issue to track a piece of tactical work, and that
+work is there to help deliver a key result. The key result is the thing the work
+puts into the world, and I grade it like a progress bar, by looking at how much
+of it is there. Closing the issue fills in none of the bar. As a key result it's
+extremely weak, and I had been letting it stand in for the real ones. If closing
+issues was what counted, then any issue would do, and I had around a thousand to
+choose from.
+
+So I [filed one more][fix], to take the rule out.
+
 [harden]: https://github.com/alunduil/collection-json.hs/pull/169
 [unblock]: https://github.com/alunduil/collection-json.hs/pull/181
 [align]: https://github.com/alunduil/collection-json.hs/pull/184
@@ -112,3 +133,4 @@ were holding up. The Renovate issue was closed the same morning.
 [snacking]: https://www.intercom.com/blog/first-rule-prioritization-no-snacking/
 [audit-issue]: https://github.com/alunduil/alunduil-chezmoi/issues/1332
 [blockers]: https://github.com/alunduil/alunduil-chezmoi/pull/1333
+[fix]: https://github.com/alunduil/alunduil-chezmoi/issues/1443
