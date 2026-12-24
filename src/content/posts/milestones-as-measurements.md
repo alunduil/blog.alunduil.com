@@ -26,7 +26,47 @@ them. Now there are around a thousand, and the board could always hand me
 another issue to close. It couldn't tell me whether closing it would get me
 anywhere.
 
+On 2026-10-11 I re-sorted the board by whose move it was, so that I could see
+what was waiting on me and what was waiting on somebody else. It was tidier. It
+still couldn't tell me what mattered.
+
+What I needed was a way to handle a lot of unrelated small jobs as one thing. I
+read John Doerr's [_Measure What Matters_][doerr] a while back, and I still
+reach for its rough format whenever I have to discuss an outcome and how we'll
+know whether it was delivered. An objective says what should be true, and a few
+key results say how to tell. I like it because it's concise.
+
+So the next afternoon I [rewrote my milestones][okrs] that way. A milestone on
+GitHub is a named group of issues, and most of mine had been named for a
+release. One was finished when its last issue closed and the release went out.
+Now each one was an objective for a month, with two or three key results that
+anyone could check. One of the objectives is "Renovate pull requests reach my
+review queue only when they need me." That is the picture I didn't have in
+July.
+
+That evening I [wrote the rules][playbook-pr] from [Google's OKR
+playbook][playbook] into my milestones skill. Every objective became either a
+commitment or an aspiration, and every key result earned a score from 0.0 to
+1.0. I haven't needed to go back to the playbook since, because Claude works
+from the skill.
+
+The old habits took a day longer to go. Since June my skill for working an
+issue had told Claude to [leave alone][gate] anything that belonged to a later
+milestone. On the day of the rewrite it [turned down][refused] two issues I had
+asked for, one because it was filed under December and the other because it was
+filed under January. The months were there to put the objectives in order, not
+to stop me working on one. The next day I [took the rule out][ungate], and the
+day after that the January issue, a new version of the theme this blog runs on,
+was done.
+
 [harden]: https://github.com/alunduil/collection-json.hs/pull/169
 [unblock]: https://github.com/alunduil/collection-json.hs/pull/181
 [align]: https://github.com/alunduil/collection-json.hs/pull/184
 [realert]: https://github.com/alunduil/collection-json.hs/pull/366
+[doerr]: https://www.whatmatters.com/the-book
+[okrs]: https://github.com/alunduil/alunduil-chezmoi/pull/905
+[playbook-pr]: https://github.com/alunduil/alunduil-chezmoi/pull/915
+[playbook]: https://www.whatmatters.com/resources/google-okr-playbook
+[gate]: https://github.com/alunduil/alunduil-chezmoi/pull/355
+[refused]: https://github.com/alunduil/alunduil-chezmoi/issues/912
+[ungate]: https://github.com/alunduil/alunduil-chezmoi/pull/919

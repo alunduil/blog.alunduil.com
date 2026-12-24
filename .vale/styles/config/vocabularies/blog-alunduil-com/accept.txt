@@ -106,6 +106,8 @@ ADR
 ADRs
 MADR
 Nygard
+Doerr
+Doerr's
 
 # Syndication tooling and protocols
 (?i)dlvr
