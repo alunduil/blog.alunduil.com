@@ -2,43 +2,42 @@
 pubDatetime: 2027-01-03T08:00:00Z
 title: What the Single Reports Missed
 reviewed: "An Investigation of the Therac-25 Accidents"
-description: "Leveson and Turner's paper on the Therac-25 shows how the full timeline of an incident points out problems that each separate report missed."
+description: "Leveson and Turner's review of the Therac-25 accidents is worth reading for its full timeline, which shows what each separate report missed."
 ogImage: ../../assets/images/therac-25-accidents-cover.jpg
 tags:
   - incident-review
   - software-safety
 ---
 
-Between June 1985 and January 1987, a machine for treating cancer called the
-Therac-25 gave six patients massive overdoses of radiation. Nancy Leveson and
-Clark Turner piece the story together from lawsuits and government files in
-[*An Investigation of the Therac-25 Accidents*][paper]. Read it, because it's
-an excellent example of what the full timeline for an incident can show. It
-points out problems that the people handling different pieces at different
-times had missed. I'm judging it by the incident reports I've read, public and
-at work, and the ones I've crafted in the past. It's dry, and nothing stood out
-as I read, but I had a good understanding of the events after.
+[*An Investigation of the Therac-25 Accidents*][paper] is a fascinating read.
+Nancy Leveson and Clark Turner look at six people who were given massive
+overdoses by one model of radiation machine between 1985 and 1987. Read it for
+the full timeline, which shows how contributing factors and triggers worked
+together in ways that each report on its own had missed. I've read other
+incident reports, public and at work, and crafted some in the past. This one is
+an excellent example of how much a full timeline adds. By the end, I had a good
+understanding of the events.
 
-One of the overdoses happened in Hamilton, Ontario, in July 1985. The maker,
-AECL, blamed a switch that tracked where the machine's turntable sat, though it
-couldn't make the switch fail. It changed how the switches worked and wrote to
-hospitals that the new setup was safer by "at least five orders of magnitude"
-than the old one. That December, a patient in Yakima, Washington, came away
-from treatment with a striped burn. The staff had read the letter and didn't
-think the machine could have done it. They put the burn down to "cause unknown"
-in the end. When a second Yakima patient came up in the same stripes in 1987,
-AECL found a race condition in the software. Ed Miller of the FDA noted that
-Hamilton had probably been the same fault.
+The timeline shows how the wrong cause in one report hid a later accident. When
+a Therac-25 in Hamilton, Ontario, gave a patient an overdose in July 1985, its
+maker, AECL, blamed a switch that it could never make fail in tests. AECL
+changed how the machine checked its switches and said the change made it "at
+least five orders of magnitude" safer. That December, a patient in Yakima,
+Washington, came out in a striped burn. The staff didn't suspect an overdose
+because, as one of them later wrote, they had read that claim and believed it.
+The burn stayed "cause unknown" until a second Yakima patient had the same
+stripes in January 1987. This time, AECL found a flaw in the software. Ed
+Miller of the FDA wrote that the same thing had probably happened in Hamilton.
 
-The paper also shows why a bug can hurt people on one machine and not on
-another. The bug blamed for two deaths in Tyler, Texas, was in the older
-Therac-20 as well. A physicist in Chicago had seen his machine blow fuses each
-time a new class of students used it, and he traced the fuses to that bug. The
-Therac-20 had separate hardware that kept the beam off when the bug struck. The
-Therac-25 left most of that job to its software.
+The timeline also shows that the trigger alone didn't decide how things turned
+out. The bug behind two deaths in Tyler, Texas, was in the older Therac-20 too.
+In Chicago, new students kept blowing the fuses on a Therac-20. A physicist
+there heard about Tyler and traced the blown fuses to the same bug. The bug
+hurt no one there, because the Therac-20 had its own circuits to keep the beam
+off. The Therac-25 relied on its software for that.
 
-The timeline shares its pages with sidebars on the software, the screen the
-staff used, and the turntable. If you don't hold much context in your head, I'd
-expect it to take a second read.
+The layout makes the timeline harder to follow, since long sidebars on the
+software, the operator's screen, and the turntable break it up. If you don't
+hold much context in mind while you read, expect to go back over parts of it.
 
 [paper]: https://doi.org/10.1109/MC.1993.274940
