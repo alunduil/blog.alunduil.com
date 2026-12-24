@@ -54,10 +54,12 @@ tuned.
 
 ## 5. Upside-down key results — *the turn*
 
-1. Reading the setup back, I find the milestones skill still says closing issues finishes a key result *(its `deliverable` kind: "closing issues finishes it")*.
-2. Issues track the tactical work toward a key result.
-3. A key result is an output or an observable state, graded like a progress bar.
-4. I file the fix to the skill *(alunduil-chezmoi#1443)*.
+1. I ask why I'm not finishing my milestones and working on other things.
+2. The milestones skill says closing issues finishes a key result *(its `deliverable` kind: "closing issues finishes it")*.
+3. The rule went in after I had seen a key result score 0.0 with every issue closed *(alunduil-chezmoi#1333, 2026-11-28)*.
+4. Issues track the tactical work toward a key result.
+5. A key result is an output or an observable state, graded like a progress bar.
+6. I file the fix to the skill *(alunduil-chezmoi#1443, 2026-12-13)*.
 
 ## 6. Still tuning — *the landing*
 
