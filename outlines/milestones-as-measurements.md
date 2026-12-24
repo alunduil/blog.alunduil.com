@@ -43,8 +43,7 @@ tuned.
 
 1. The CI-speed objective has every caching issue closed *(2026-11-07 digest, #840 comment)*.
 2. Its key result scores 0.0: one run in ten still misses the cache.
-3. The digest files gap issues for the key result *(collection-json.hs#457, network-arbitrary#245, siren-json.hs#290)*.
-4. Work on the gap issues follows, and three repos later score 1.0 *(collection-json.hs and network-arbitrary closed 2026-12-12, siren-json.hs 2026-12-19)*.
+3. The issues say the work is done, and the key result says pull requests still wait.
 
 ## 4. Months as a ranking — *the reshaping*
 
@@ -63,5 +62,7 @@ tuned.
 ## 6. Still tuning — *the landing*
 
 1. The fix to the skill and the single scoring skill are both still open issues *(alunduil-chezmoi#1443, alunduil/agent-plugins#4)*.
-2. Why milestones don't account for their dependencies is still open.
-3. November is the only month with most of its scores in, and some of its milestones are still open *(2026-11)*.
+2. Claude does more of the project management, so it could close every issue and still miss the result.
+3. A key result with its own check is the eval I want on that work, and the guardrail around it *(alunduil/agent-plugins#4: issue state is never evidence of a score)*.
+4. Why milestones don't account for their dependencies is still open.
+5. November is the only month with most of its scores in, and some of its milestones are still open *(2026-11)*.
