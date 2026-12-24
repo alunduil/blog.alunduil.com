@@ -1,6 +1,6 @@
 # Milestones as measurements — outline
 
-**Status.** draft
+**Status.** locked
 
 Logline: the moment I saw that closing issues had been standing in for key
 results. Issues track the tactical work toward an outcome, and the key
@@ -42,6 +42,7 @@ Scene 6, a method still being tuned.
 1. The CI-speed objective has every caching issue closed *(2026-11-07 digest, #840 comment)*.
 2. Its key result scores 0.0: one run in ten still misses the cache.
 3. The digest files gap issues for the key result *(collection-json.hs#457, network-arbitrary#245, siren-json.hs#290)*.
+4. Work on the gap issues follows, and three repos later score 1.0 *(collection-json.hs and network-arbitrary closed 2026-12-12, siren-json.hs 2026-12-19)*.
 
 ## 4. Months as a ranking — *the reshaping*
 
@@ -52,13 +53,13 @@ Scene 6, a method still being tuned.
 
 ## 5. Upside-down key results — *the turn*
 
-1. Reading the setup back, I find key results scored by closing issues *(milestones skill: "closing issues finishes it")*.
+1. Reading the setup back, I find the milestones skill still says closing issues finishes a key result *(its `deliverable` kind: "closing issues finishes it")*.
 2. Issues track the tactical work toward a key result.
 3. A key result is an output or an observable state, graded like a progress bar.
 4. I file the fix to the skill *(alunduil-chezmoi#1443)*.
 
 ## 6. Still tuning — *the landing*
 
-1. Scoring moves into one skill I run weekly *(alunduil/agent-plugins#4)*.
+1. The fix to the skill and the single scoring skill are both still open issues *(alunduil-chezmoi#1443, alunduil/agent-plugins#4)*.
 2. Why milestones don't account for their dependencies is still open.
-3. One month is fully scored so far *(2026-11)*.
+3. November is the only month with most of its scores in, and some of its milestones are still open *(2026-11)*.
