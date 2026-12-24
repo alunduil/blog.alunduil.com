@@ -102,14 +102,10 @@ CHANGELOG
 TODO
 WIP
 FIXME
-eval
 ADR
 ADRs
 MADR
 Nygard
-Doerr
-Doerr's
-Boylan
 
 # Syndication tooling and protocols
 (?i)dlvr
@@ -203,6 +199,7 @@ integrations
 reachability
 triaging
 agentic
+eval
 linters
 worktrees
 homelab
@@ -232,3 +229,5 @@ else's
 Fratantoni
 Fratantoni's
 Willison
+Doerr's
+Boylan

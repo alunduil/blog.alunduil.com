@@ -57,9 +57,7 @@ issue had told Claude to [leave alone][gate] anything that belonged to a later
 milestone. On the day of the rewrite it [turned down][refused] two issues I had
 asked for, one because it was filed under December and the other because it was
 filed under January. The months were there to put the objectives in order, not
-to stop me working on one. The next day I [took the rule out][ungate], and the
-day after that the January issue, a new version of the theme this blog runs on,
-was done.
+to stop me working on one. The next day I [dropped that instruction][ungate].
 
 Late in October I set an objective for three of my Haskell libraries: a pull
 request should get its test results within ten minutes. The slowest step was
@@ -69,20 +67,20 @@ old milestones, that would have been the end of it.
 
 On 2026-11-07 my weekly [digest][digest] scored the key results against live
 numbers for the first time. Every issue I had filed for the objective was
-closed, and the key result they were for [came back as 0.0][score]. It had never
-asked whether I built a cache. It asked whether the compiler was ready within 60
-seconds in nine runs out of ten, and about one run in ten was still installing it
-from scratch.
+closed, and the key result they were for [came back as 0.0][score]. It had
+never asked whether I built a cache. It asked whether the compiler was ready
+within 60 seconds in nine runs out of ten, and about one run in ten was still
+installing it from scratch.
 
-Neither one was wrong. I had done the work I said I would do, and pull requests
-were still waiting on the compiler. The closed issues could only tell me about
-the work.
+The issues and the key result were both right. I had done the work I said I
+would do, and pull requests were still waiting on the compiler. The closed
+issues could only tell me about the work.
 
-The same thing was true of the whole board. By 2026-11-28 I had finished 332
-issues that month, and [twenty-nine of them][audit] belonged to an objective I
-had ranked for November. I use the months to say what comes first, so working
-ahead is allowed. But I had ranked that work first, and nine times out of ten I
-was finishing something else.
+The whole board had the same gap. By 2026-11-28 I had finished 332 issues that
+month, and [twenty-nine of them][audit] belonged to an objective I had ranked
+for November. I use the months to say what comes first, so working ahead is
+allowed. But I had ranked that work first, and nine times out of ten I was
+finishing something else.
 
 The week before, I had read an article by Colin Boylan about [low-effort work
 that feels rewarding and changes little][snacking]. He calls it snacking. "The
@@ -92,28 +90,29 @@ I had a plan by then, and I was snacking anyway.
 The work I had ranked first was stuck. Of the sixty-two open issues in the
 nearest three months, thirty-three were blocked, and most of what blocked them
 sat in no milestone at all. One Renovate issue, a week old, was at the root of
-[seventy chains][audit-issue] of blocked work, and nothing on the board said
+[seventy chains][blocked-work] of blocked work, and nothing on the board said
 that it mattered. I [moved the blockers][blockers] into the milestones they
 were holding up. The Renovate issue was closed the same morning.
 
-Two weeks later I was still asking why I wasn't finishing my milestones and kept
-working on other things. I write down how I work in skills, and I file issues to
-make them more exact over time, so on 2026-12-13 I went to the milestones skill
-for the answer. It says that key results are "measurable outcomes that prove the
-objective." A few lines further down it sorts them into two kinds, and the first
-kind comes with a short rule: "closing issues finishes it."
+Two weeks later I was still asking why I wasn't finishing my milestones and
+kept working on other things. I write down how I work in skills, and I file
+issues to make them more exact over time, so on 2026-12-13 I went to the
+milestones skill for the answer. It says that key results are "measurable
+outcomes that prove the objective." A few lines further down it sorts them into
+two kinds, and the first kind comes with a short rule: "closing issues finishes
+it."
 
-The rule wasn't left over from the old milestones. It had [gone in][blockers] on
-2026-11-28, in the same change that moved the blockers. By then I had already
-watched a key result come back as 0.0 with every issue closed.
+The rule wasn't left over from the old milestones. It had [gone in][blockers]
+on 2026-11-28, in the same change that moved the blockers. By then I had
+already watched a key result come back as 0.0 with every issue closed.
 
-It's upside down. I create an issue to track a piece of tactical work, and that
-work is there to help deliver a key result. The key result is the thing the work
-puts into the world, and I grade it like a progress bar, by looking at how much
-of it is there. Closing the issue fills in none of the bar. As a key result it's
-extremely weak, and I had been letting it stand in for the real ones. If closing
-issues was what counted, then any issue would do, and I had around a thousand to
-choose from.
+The rule is upside down. I create an issue to track a piece of tactical work,
+and that work is there to help deliver a key result. The key result is the
+thing the work puts into the world, and I grade it like a progress bar, by
+looking at how much of it is there. Closing the issue fills in none of the bar.
+A closed issue is an extremely weak key result, and I had been letting closed
+issues stand in for the real ones. If closing issues was what counted, then any
+issue would do, and I had around a thousand to choose from.
 
 So I [filed one more][fix], to take the rule out.
 
@@ -133,10 +132,10 @@ to have the same safety systems helping us reach the goals we share.
 I'm not there yet. The rule I found is [still in the skill][fix], and the skill
 that would score every key result from its own check is [still an
 issue][scorer]. I can't tell yet why my milestones keep losing track of the
-work they depend on. One of November's objectives is still open as December
-ends. It says that every coding agent reads the same guide in each of my
-repositories, and it stands at 0.92. Two repositories out of sixteen don't have
-the guide.
+work they depend on. One of November's objectives was that every coding agent
+reads the same guide in each of my repositories. When I checked on 2026-12-24
+it stood at 0.92, because two repositories out of sixteen didn't have the
+guide.
 
 [harden]: https://github.com/alunduil/collection-json.hs/pull/169
 [unblock]: https://github.com/alunduil/collection-json.hs/pull/181
@@ -151,10 +150,10 @@ the guide.
 [ungate]: https://github.com/alunduil/alunduil-chezmoi/pull/919
 [cache]: https://github.com/alunduil/collection-json.hs/issues/428
 [digest]: /posts/the-bottleneck-isnt-the-blank-page
-[score]: https://github.com/alunduil/blog.alunduil.com/issues/840
-[audit]: https://github.com/alunduil/blog.alunduil.com/issues/840
+[score]: https://github.com/alunduil/blog.alunduil.com/issues/840#issuecomment-6706796618
+[audit]: https://github.com/alunduil/blog.alunduil.com/issues/840#issuecomment-7237993047
 [snacking]: https://www.intercom.com/blog/first-rule-prioritization-no-snacking/
-[audit-issue]: https://github.com/alunduil/alunduil-chezmoi/issues/1332
+[blocked-work]: https://github.com/alunduil/alunduil-chezmoi/issues/1332
 [blockers]: https://github.com/alunduil/alunduil-chezmoi/pull/1333
 [fix]: https://github.com/alunduil/alunduil-chezmoi/issues/1443
 [scorer]: https://github.com/alunduil/agent-plugins/issues/4

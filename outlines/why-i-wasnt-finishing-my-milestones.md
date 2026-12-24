@@ -10,11 +10,6 @@ tuned.
 
 **Anchors beyond the beats.**
 
-- alunduil/alunduil-infrastructure#747 (board sorted by whose move it is):
-  <https://github.com/alunduil/alunduil-infrastructure/pull/747>
-- alunduil-chezmoi PRs #905 and #915 (OKRs, Google's playbook):
-  <https://github.com/alunduil/alunduil-chezmoi/pull/905>,
-  <https://github.com/alunduil/alunduil-chezmoi/pull/915>
 - Google's OKR playbook:
   <https://www.whatmatters.com/resources/google-okr-playbook>
 - The author's words for the turn: "closing tickets is an extremely weak
