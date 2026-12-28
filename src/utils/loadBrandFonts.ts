@@ -13,12 +13,15 @@ const FAMILY = BRAND_FONT.toLowerCase().replaceAll(" ", "-");
 
 const WEIGHTS: FontWeight[] = [400, 700];
 
-// The latin subset stops at Latin-1 and general punctuation; anything wider
-// needs latin-ext loaded too.
+// Covers Latin-1 and general punctuation. Wider text needs latin-ext as well.
+const SUBSET = "latin";
+
+const FORMAT = "woff2";
+
 function faceFile(weight: FontWeight): URL {
   return new URL(
     import.meta.resolve(
-      `@fontsource/${FAMILY}/files/${FAMILY}-latin-${weight}-normal.woff2`
+      `@fontsource/${FAMILY}/files/${FAMILY}-${SUBSET}-${weight}-normal.${FORMAT}`
     )
   );
 }
