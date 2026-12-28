@@ -52,7 +52,7 @@
     "@typescript/native": "npm:typescript@7.1.2",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
-    "fast-xml-parser": "5.12.1",
+    "fast-xml-parser": "5.12.2",
     "globals": "17.15.1",
     "pagefind": "1.6.0",
     "prettier": "3.10.3",
