@@ -31,7 +31,7 @@ jobs:
 
   fix-renovate-hooks:
     name: Fix hooks on Renovate branches
-    uses: alunduil/renovate-config/.github/workflows/fix-renovate-hooks.yml@218a0fabe58e3c0cf2d66db7e189bc19147522f5 # main
+    uses: alunduil/renovate-config/.github/workflows/fix-renovate-hooks.yml@dad857233d50a8c2325eba4285034150d5370ae7 # main
     permissions:
       contents: read
       id-token: write
