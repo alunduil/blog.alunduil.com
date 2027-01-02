@@ -19,7 +19,7 @@ NOISE_REF_RE='^(task/|release-please--)'
 INTEREST_EVENT_TYPES=(WatchEvent ForkEvent CreateEvent ReleaseEvent PublicEvent MemberEvent GollumEvent)
 # Owners of the repos on the Inbox project board.
 MILESTONE_OWNERS=(alunduil dungeon-studio qua-world)
-# Release-version milestones have no objective or key results.
+# Release-version milestones have no objective.
 OBJECTIVE_TITLE_RE='^[0-9]{4}-[0-9]{2}: '
 
 # Extracts owner/repo from a github.com URL by positional split.
@@ -189,65 +189,23 @@ inbox_repos() {
   done
 }
 
-# Per the milestones skill, key results are the description's checklist
-# items and the score is its `Scored N/M` line.
+# The milestones skill puts the objective in the description's first paragraph.
 filter_milestones() {
   local repo="$1" since="$2"
   jq --arg repo "$repo" --arg since "$since" --arg title_re "$OBJECTIVE_TITLE_RE" \
     '[.[]
      | select(.title | test($title_re))
-     | select(.state == "open" or ((.closed_at // "") >= $since))
-     | (.description // "") as $desc
-     | ($desc | [scan("(?m)^\\s*- \\[([ xX])\\] ")[0]]) as $krs
-     | {repo: $repo, number, title, state, url: .html_url,
-        closed_at,
-        open_issues, closed_issues,
-        key_results: ($krs | length),
-        key_results_done: ($krs | map(select(. != " ")) | length),
-        score: ($desc | (capture("Scored (?<s>[0-9]+/[0-9]+)").s) // null)}
-    ]'
-}
-
-# The REST issues endpoint also returns pull requests.
-filter_closed_issues() {
-  local repo="$1" since="$2"
-  jq --arg repo "$repo" --arg since "$since" \
-    '[.[]
-     | select(.pull_request == null)
      | select((.closed_at // "") >= $since)
-     | {repo: $repo, n: .number, closed_at, state_reason,
-        milestone: (.milestone.number // null)}
+     | {repo: $repo, number, title, url: .html_url, closed_at,
+        objective: ((.description // "") | split("\n\n")[0] // "" | gsub("^\\s+|\\s+$"; ""))}
     ]'
-}
-
-# Counts completed closes only: a not-planned close moves no key result.
-rollup_milestones() {
-  jq '
-    (.closed_issues | map(select(.state_reason == "completed"))) as $done
-    | {
-        milestones: (.milestones | map(
-          . as $m
-          | .closed_in_window = ($done | map(select(.repo == $m.repo and .milestone == $m.number)) | length)
-        )),
-        closed_in_window: ($done | group_by(.repo) | map({key: .[0].repo, value: length}) | from_entries)
-      }
-  '
-}
-
-fetch_repo_milestones() {
-  local repo="$1" since="$2"
-  jq -n \
-    --argjson m "$(gh_api_all "repos/$repo/milestones?state=all&per_page=100" | filter_milestones "$repo" "$since")" \
-    --argjson c "$(gh_api_all "repos/$repo/issues?state=closed&since=${since}T00:00:00Z&per_page=100" | filter_closed_issues "$repo" "$since")" \
-    '{milestones: $m, closed_issues: $c}'
 }
 
 fetch_milestones() {
   local since="$1" repo
   inbox_repos | while read -r repo; do
-    fetch_repo_milestones "$repo" "$since"
-  done | jq -s '{milestones: (map(.milestones) | add // []),
-                 closed_issues: (map(.closed_issues) | add // [])}' | rollup_milestones
+    gh_api_all "repos/$repo/milestones?state=closed&per_page=100" | filter_milestones "$repo" "$since"
+  done | jq -s 'add // []'
 }
 
 fetch_events() {
@@ -329,7 +287,7 @@ main() {
     '{window: {since: $since, now: $now, events_included: $include_events,
                limit: $limit, truncated: $truncated},
       repos: $repos,
-      milestones: $milestones,
+      milestones_closed: $milestones,
       commits: $commits.items,
       prs_opened: $prs_opened.items,
       prs_reviewed: $prs_reviewed.items,

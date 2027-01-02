@@ -1,13 +1,13 @@
 ---
 name: digest
-description: Weekly (or arbitrary cadence) review of GitHub activity, monthly milestones across every Inbox repo, Readwise highlights, Reader archives, and Todoist completions and upcoming tasks, plus finished games from the Notion Media Log and an interactive check-in on books (Readwise Books: what you're reading, with completions inferred from whatever dropped off the active list) — surfaces raw material for brainstorming blog posts. Use via /digest [cadence] where cadence is `Nd|Nw|Nm|Ny` (e.g. `7d`, `4w`, `6m`); defaults to `7d` when no cadence is given. Output is thematically clustered in chat with a milestone review (scores, month-end closes, velocity) and milestone-system findings; the only side effects are book shelf updates; milestone scores, closes, and key-result gap issues you confirm; and idea issues, milestone-system issues, and Todoist tasks you request. Promising kernels → `gh issue create --label idea`.
+description: Find blog-post topics in a window (default 7d) of GitHub activity, milestones closed in every `alunduil`, `dungeon-studio`, or `qua-world` repo, Readwise highlights, Reader archives, and Todoist completions and upcoming tasks, plus finished games from the Notion Media Log and an interactive check-in on books (Readwise Books: what you're reading, with completions inferred from whatever dropped off the active list). Use via /digest [cadence] where cadence is `Nd|Nw|Nm|Ny` (e.g. `7d`, `4w`, `6m`), or when asked for blog-post ideas or what to write about. Output is thematically clustered in chat; its only writes are book shelf updates and, on request, idea issues and Todoist tasks. Promising kernels → `gh issue create --label idea`. Score milestones with `alunduil-workflow:score-milestone`.
 ---
 
 # Digest
 
-Pipeline: **collect → analyze data (incl. book check-in, milestone scoring, month-end milestone review, and milestone lookback) → synthesize themes → analyze themes → present**. Each stage has a different owner; keep them separate. The check-in, milestone scoring with its gap issues, and month-end review are the interactive write-back steps, and §5 writes Todoist tasks on request. Everything else is read-only.
+Pipeline: **collect → analyze data (incl. book check-in) → synthesize themes → analyze themes → present**. Each stage has a different owner; keep them separate. The check-in is the interactive write-back step, and §5 writes idea issues and Todoist tasks on request. Everything else is read-only.
 
-**Hard gate: the interactive steps block synthesis.** Present the reading question *alone*, as the only content of its message, and stop. Send each of these alone in the same way: the review question (§2 step 5), the milestone scoring proposals, and the month-end close proposals (§2). Synthesize, score, and print themes once the author has answered. Completions from the check-in add and reshape themes, and holding the themes back keeps the questions visible.
+**Hard gate: the interactive steps block synthesis.** Present the reading question (§2 step 2) *alone*, as the only content of its message, and stop. Send the review question (§2 step 5) alone in the same way. Synthesize, score, and print themes once the author has answered. Completions from the check-in add and reshape themes, and holding the themes back keeps the questions visible.
 
 **Every message that needs the author ends with a numbered `## Questions for you` list**, holding each decision or action the author owes and nothing else. Sections above it report what was done and what was found, and ask for nothing. Cut any line that is neither done-work nor input to a numbered question.
 
@@ -17,7 +17,7 @@ Pipeline: **collect → analyze data (incl. book check-in, milestone scoring, mo
 bash .claude/skills/digest/collect.sh "$cadence"
 ```
 
-The script owns cadence parsing, the `gh` query fan-out, heuristic noise filters (commits a merged PR already stands for, `alunduil/alunduil-claustre-state` sync noise, `task/*` + `release-please--*` agent branches), URL→repo parsing, truncation detection, and the per-repo rollup. It also reads milestones and in-window closed issues from every repo under `alunduil`, `dungeon-studio`, and `qua-world` (the Inbox board). Exits non-zero with a stderr message on invalid cadence. The digest is stateless: each run resolves `since` from the cadence alone, so a few days of boundary overlap between back-to-back digests is expected and fine.
+The script owns cadence parsing, the `gh` query fan-out, heuristic noise filters (commits a merged PR already stands for, `alunduil/alunduil-claustre-state` sync noise, `task/*` + `release-please--*` agent branches), URL→repo parsing, truncation detection, and the per-repo rollup. It also reads the `YYYY-MM:` milestones closed in the window from every repo owned by `alunduil`, `dungeon-studio`, and `qua-world`, the owners of the repos on the Inbox project board. Exits non-zero with a stderr message on invalid cadence. The digest is stateless: each run resolves `since` from the cadence alone, so a few days of boundary overlap between back-to-back digests is expected and fine.
 
 JSON shape:
 
@@ -35,15 +35,11 @@ JSON shape:
       "days_active": ["YYYY-MM-DD", ...]
     }
   },
-  "milestones": {
-    "milestones": [{
-      "repo": "owner/repo", "number": N, "title": "YYYY-MM: <objective>",
-      "state": "open|closed", "url": "...", "closed_at": "ISO-8601|null",
-      "open_issues": N, "closed_issues": N, "closed_in_window": N,
-      "key_results": N, "key_results_done": N, "score": "N/M|null"
-    }],
-    "closed_in_window": {"owner/repo": N}
-  },
+  "milestones_closed": [{
+    "repo": "owner/repo", "number": N, "title": "YYYY-MM: <name>",
+    "url": "...", "closed_at": "ISO-8601",
+    "objective": "<first paragraph of the description>"
+  }],
   "commits": [...], "prs_opened": [...], "prs_reviewed": [...],
   "issues_opened": [...], "issues_closed": [...],
   "commented": [...], "events": [...]
@@ -89,55 +85,13 @@ If a source's MCP is unavailable, note which (e.g. "Readwise Books unavailable �
 Mechanical patterns to extract before synthesis:
 
 - **Cross-source links**: archived Reader docs whose `url` matches a Readwise highlight → tag `has_highlights = true`. A highlight is a stronger engagement signal than archive alone.
-- **Completion arcs**: issues that appear in both `issues_opened` and `issues_closed` within the window, plus books and games finished in the window, plus Todoist tasks completed in the window that close out work the other sources show. Narrative-ready ("started and finished this week"; "finished this book/game — worth a review").
+- **Completion arcs**, work finished in the window: issues in both `issues_opened` and `issues_closed`, finished books and games, objective arcs (below), and Todoist completions that close out work the other sources show. Narrative-ready ("started and finished this week"; "finished this book/game — worth a review").
 - **Cross-project signals**: use `repos[].days_active` to spot repos with simultaneous activity bursts. Same kind of work hitting multiple repos on the same days is often a single underlying decision worth surfacing.
 - **Truncation**: if `window.truncated` is non-empty (excluding `commits`-only — PR dedup destroys most raw items so commits-only truncation is usually noise), surface as a warning above the themed clusters.
 
-### Milestone scoring
+### Objective arcs
 
-Score after the review gate and before the lookback, so a milestone this step completes counts as an objective arc. Score each open milestone with an unticked key result when either holds:
-
-- `closed_in_window > 0`.
-- Its month is the current month.
-
-The month-end review scores milestones whose month has ended.
-
-Read each due milestone's description first: `gh api repos/<repo>/milestones/<number> --jq .description`. Milestones with identical descriptions are copies of one shared objective. Score that objective once. When more than about ten objectives are due, measure them with parallel read-only subagents, one per family of related objectives. Tell each to report the command and output behind every score, and to use REST, which spares the GraphQL budget every session shares. Then, for each objective:
-
-1. For **every** unticked key result, run or read the check it names, such as a command, an Actions API query, a `gcx` query against Grafana, or a count across repos. Measure the window the key result defines. Closed issues and merged PRs support a score; the check decides it.
-2. Propose a tick (1.0) or a partial score per key result, with its evidence. Leave a key result unscored only when its check can't run this session, and say why.
-3. Present the objective in full: its title, the milestone copies it covers, its objective sentence, a table of every key result (text, current score, proposed score, evidence), and the objective score before and after. Flag each key result below 1.0 with no open issue in the milestone; that gap needs an issue.
-4. Send the proposals under the hard gate. Write each confirmed score into every due copy: tick a 1.0 or append ` — 0.5` to its line, and update the `Score:` line.
-5. Re-read each copy's live description. When a copy changed since you read it, show the diff and ask. Otherwise write it back: `gh api -X PATCH repos/<repo>/milestones/<number> -f description="<edited description>"`.
-6. File each flagged gap the author confirms. Search the milestone's repo for open and closed issues. Move a matching unmilestoned issue into the milestone. Otherwise file one with `issue-create`, and add its `blocked-by` edges with `issue-links`.
-
-### Month-end milestone review
-
-Close each open milestone whose month has ended, following the `milestones` skill's *Closing at month end*. For each one:
-
-1. Score every key result as in *Milestone scoring*, and draft the `Scored N.` line, adding the reason when a committed objective scores below 1.0.
-2. Propose a destination for each open issue: next month's milestone or unset. When an objective still matters, propose the milestone that carries it.
-3. Send the drafts under the hard gate, with the scoring proposals. On a yes, apply in order: update the description, move or unset the open issues, close the milestone.
-
-Each close counts as an objective arc in the lookback.
-
-### Milestone lookback
-
-A milestone is one objective for one month in one repo, titled `YYYY-MM: <objective>`. Identical titles in different repos are separate milestones. The month orders objectives; it is not a deadline. The `milestones` skill in `alunduil/alunduil-chezmoi` (`dot_claude/skills/milestones/SKILL.md`) defines the rest: an `As measured by:` checklist of two to four key results, a `Scored N.` line on close, and velocity sized from past scores.
-
-`milestones.milestones` holds the `YYYY-MM:` milestones open now or closed in the window. Both `closed_in_window` counts, per milestone and per repo, cover issues closed as completed. A repo's closes outside objectives are its total minus its milestones' sum.
-
-Build two outputs from `milestones`:
-
-1. **Lookback.** Per repo with movement: milestones closed in the window with their score, key results ticked, and `closed_in_window`. Name repos whose milestones did not move. A milestone closed or with every key result ticked in the window is an **objective arc**, a completion arc whose objective sentence is the candidate moment of change for §4's screen.
-2. **System findings.** Measured patterns in how the milestone system is working, each with its evidence (repo, milestone, number):
-   - **Velocity.** Completed closes inside objectives against outside them, overall and per repo; key results ticked; scores of milestones closed in the window; open objectives per month against the `milestones` skill's velocity limit. Measure across all repos together, because they share one person's capacity. Name repos whose closes sit mostly outside objectives.
-   - **Format drift.** Milestones with `key_results == 0`: no checklist to tick or score.
-   - **Unscored close.** A closed milestone with a null `score`.
-   - **Open past target month.** Report it as a neutral fact with its open count.
-   - **Stalled.** Open issues and `closed_in_window == 0` in a milestone whose month has arrived.
-
-   Before presenting, search open and closed issues in `alunduil/alunduil-chezmoi` (`gh search issues --repo alunduil/alunduil-chezmoi milestone --json number,title,state`) and attach any match to the finding it covers.
+`milestones_closed` holds the `YYYY-MM:` milestones closed in the window. One objective can have a copy in several repos, each with the same title; group those copies. A copy whose `objective` reads `Supports: <url>` takes its objective text from the milestone at that URL. When that milestone isn't in `milestones_closed`, take owner, repo, and number from the URL and read that milestone's description: `gh api repos/<owner>/<repo>/milestones/<number> --jq .description`. Its first paragraph is the objective text. A milestone whose `objective` is empty or records a merge or abandonment, such as `Merged into …`, colors adjacent themes but is not an arc. Every other milestone, with its copies, is one **objective arc**: a completion arc whose objective text is the candidate moment of change for §4's screen.
 
 ## 3. Synthesize themes (Claude)
 
@@ -177,7 +131,7 @@ A theme that fails moves to a short **Screened out** list in §5 with its reason
 
 ## 5. Present + wait
 
-Only reachable once every hard-gate message is answered and its writes are done. Print the themed digest to chat. Truncation warning (if any) above clusters. Prefix each theme heading with its form tag, e.g. `## 1. [long] Claude/agent tooling buildout...`. After the themes, a `## Screened out` list (one line each: theme, failed check, evidence), then `## Milestone lookback` and `## Milestone system` (§2). Number the findings and link any matching issue. Then an empty `## Idea kernels` section. The questions list closes the message and asks which themes and findings to file.
+Only reachable once every hard-gate message is answered and its writes are done. Print the themed digest to chat. Truncation warning (if any) above clusters. Prefix each theme heading with its form tag, e.g. `## 1. [long] Claude/agent tooling buildout...`. After the themes, a `## Screened out` list (one line each: theme, failed check, evidence), then an empty `## Idea kernels` section. The questions list closes the message and asks which themes to file.
 
 Wait for the author's call on each theme:
 
@@ -189,7 +143,6 @@ Wait for the author's call on each theme:
      - **Causality holds.** When the angle rests on an order of events ("X made Y possible"), the `merged_at` and touched files of the cited PRs and commits must support that order.
      - **The source hasn't written it.** When the theme leans on a highlight or article, the kernel must add lived material the source lacks.
   3. File via `gh issue create --label idea --title "<outcome>"`, passing `--body` directly with Spark / Why interesting / Open questions / Source material filled from conversation. The idea template auto-applies its labels; pass `--body` alone (gh rejects it alongside `--template`).
-- "file milestone finding X" (one or many) → for each: an open match in `alunduil/alunduil-chezmoi` gets the new evidence as a comment; otherwise file there with `gh issue create --repo alunduil/alunduil-chezmoi --title "<outcome>"` and a body stating the observation, the evidence from this run, and the window. List proposed changes as open questions.
 - "add task X" (one or many, e.g. drafting a filed idea or a review that passed the gate) → propose each task's `content`, project (default `"inbox"`), and due date, link the idea issue in `description`, and create them with one `add-tasks` call after the author confirms.
 - Anything else (silence, "let me think", "re-run") → drop it; next digest will rediscover anything still relevant.
 
